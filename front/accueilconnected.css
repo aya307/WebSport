@@ -1,10 +1,112 @@
-/* --- Modernisation et style dynamique pour accueilconnected --- */
+/* Style pour le h1 du header */
+header.header-floating h1 {
+    font-size: 2.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #222;
+    text-shadow: 0 2px 12px #0001;
+    margin-bottom: 0.2em;
+    background: linear-gradient(90deg, #ffe259 0%, #ffa751 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
 
+/* Style pour le p du header (hero-desc) */
+.hero-desc {
+    font-size: 1.25rem;
+    color: #444;
+    margin: 0.7em 0 1.5em 0;
+    line-height: 1.7;
+    background: #fffbe7;
+    border-radius: 8px;
+    padding: 0.7em 1.2em;
+    box-shadow: 0 2px 8px #ffe25933;
+}
+
+/* Bouton jaune pour voir la carte des coachs */
+.btn-map {
+    background: linear-gradient(90deg, #ffe259 0%, #ffa751 100%) !important;
+    color: #222 !important;
+    border: none !important;
+    box-shadow: 0 2px 8px #ffe25955;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-map:hover, .btn-map:focus {
+    background: linear-gradient(90deg, #ffd600 0%, #ffb300 100%) !important;
+    color: #111 !important;
+}
+/* Pour que la barre de suggestions ait la largeur du champ */
+.search-input-group {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 220px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.search-input-group input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+.search-input-group .suggestions-list {
+    left: 0;
+    right: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+/* Suggestions de sports (autocomplete) */
+
+.search-form {
+    position: relative;
+}
+
+.suggestions-list {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 950px;
+    min-width: 220px;
+    z-index: 10;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px #0002;
+    margin-top: 2px;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    font-size: 1.25rem;
+}
+
+    /* Correction : les styles ci-dessous étaient mal placés dans .suggestions-list */
+    .hero {
+        background: #fffbe7;
+        border-radius: 0 0 18px 18px;
+        padding: 2.5rem 0 2rem 0;
+        margin-bottom: 2rem;
+        text-align: center;
+        box-shadow: 0 2px 12px #ffe25933;
+    }
+    .hero-overlay {
+        display: none;
+    }
+    .hero-content {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0;
+        position: static;
+        z-index: auto;
+    }
+/* --- Modernisation et style dynamique pour accueilconnected --- */
 body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(120deg, #f8fffc 0%, #e0eafc 100%);
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat fixed, linear-gradient(120deg, #f8fffc 0%, #e0eafc 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -21,7 +123,6 @@ body {
     padding: 0.5rem 0;
     transition: background 0.3s;
 }
-
 .header-content {
     display: flex;
     align-items: center;
@@ -30,7 +131,6 @@ body {
     margin: 0 auto;
     padding: 0 2rem;
 }
-
 .header-content h1 {
     margin: 0;
     font-size: 2.3rem;
@@ -43,8 +143,7 @@ body {
     font-weight: 900;
     letter-spacing: 2px;
 }
-
-.btn-coaches {
+.btn-coaches, .btn-main {
     background: linear-gradient(90deg, #fbb034 60%, #ffdd00 100%);
     color: #fff;
     padding: 0.8rem 2.1rem;
@@ -57,15 +156,37 @@ body {
     border: none;
     cursor: pointer;
     outline: none;
+    display: inline-block;
+    margin: 0.5rem 0.5rem 0 0;
 }
-.btn-coaches:hover {
+.btn-coaches:hover, .btn-main:hover {
     background: linear-gradient(90deg, #ff9900 60%, #ffe066 100%);
     transform: translateY(-2px) scale(1.05);
+}
+.btn-main.btn-alt {
+    background: linear-gradient(90deg, #1e3c72 60%, #2a5298 100%);
+}
+.btn-main.btn-alt:hover {
+    background: linear-gradient(90deg, #2a5298 60%, #1e3c72 100%);
+}
+.btn-main.btn-map {
+    background: linear-gradient(90deg, #43cea2 60%, #185a9d 100%);
+}
+.btn-main.btn-map:hover {
+    background: linear-gradient(90deg, #185a9d 60%, #43cea2 100%);
+}
+.btn-main.btn-logout {
+    background: #e74c3c;
+    color: #fff;
+    margin-top: 1.5rem;
+}
+.btn-main.btn-logout:hover {
+    background: #c0392b;
 }
 
 .hero {
     position: relative;
-    height: 340px;
+    height: 380px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -89,15 +210,236 @@ body {
     color: #fff;
     text-align: center;
     max-width: 700px;
+    margin: 0 auto;
 }
 .hero-content h2 {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     font-weight: 800;
     margin-bottom: 1.1rem;
     letter-spacing: 1px;
 }
-.hero-content p {
+.hero-desc {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+.hero-actions {
+    margin-top: 1.2rem;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.section-search, .section-localisation, .section-sports, .section-coachs-proches {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    box-shadow: 0 2px 16px #0001;
+    margin: 2.5rem 0;
+    padding: 2.2rem 2rem 2rem 2rem;
+}
+.section-search h3, .section-localisation h3, .section-sports h3, .section-coachs-proches h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #1e3c72;
+    font-weight: 800;
+}
+.search-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+    flex-wrap: wrap;
+}
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    border-radius: 30px;
+    border: 1.5px solid #e0eafc;
+    font-size: 1.1rem;
+    outline: none;
+    background: #f8fffc;
+    transition: border 0.2s;
+}
+.search-form input[type="text"]:focus {
+    border: 1.5px solid #fbb034;
+}
+.search-suggestion {
+    color: #888;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+/* Section localisation pleine largeur, margin 30px, border-radius 5px */
+.section-localisation {
+    text-align: center;
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.85);
+    border-radius: 5px;
+    box-shadow: 0 2px 16px #0001;
+    padding: 2.2rem 1.5rem 2rem 1.5rem;
+}
+.section-localisation h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #1e3c72;
+    font-weight: 800;
+}
+.section-localisation .localisation-desc {
+    color: #444;
+    font-size: 1.08rem;
+    margin: 0.7rem 0 1.2rem 0;
+    line-height: 1.6;
+}
+.section-localisation .btn-main {
+    margin-top: 1rem;
+}
+.section-sports {
+    text-align: center;
+}
+.sports-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.2rem;
+    margin-top: 2.5rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Nouvelle card sport plus large, icône à gauche, effet 3D, animée */
+.sport-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: #f8fffc;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px #0002;
+    padding: 1.3rem 2.2rem 1.3rem 1.2rem;
+    min-width: 220px;
+    min-height: 70px;
+    max-width: 320px;
+    gap: 1.2rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.7s cubic-bezier(.23,1.01,.32,1) both;
+}
+.sport-card:hover {
+    box-shadow: 0 8px 32px #fbb03466, 0 2px 8px #43cea244;
+    transform: translateY(-6px) scale(1.06) rotateZ(-1deg);
+}
+.sport-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff7e6;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    box-shadow: 0 2px 8px #fbb03422;
+    margin-right: 0.5rem;
+}
+.sport-icon img {
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+.sport-label {
     font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e3c72;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 0 #fff8, 0 2px 8px #fbb03422;
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+    100% { opacity: 1; transform: none; }
+}
+.section-coachs-proches {
+    text-align: center;
+}
+.coachs-proches-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.2rem;
+    margin-top: 1.5rem;
+}
+.coach-proche-card {
+    display: flex;
+    align-items: center;
+    background: #f8fffc;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #0001;
+    padding: 1.1rem 1.5rem;
+    min-width: 220px;
+    gap: 1.1rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.coach-proche-card:hover {
+    box-shadow: 0 4px 18px #43cea244;
+    transform: translateY(-4px) scale(1.04);
+}
+.coach-proche-card img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fbb034;
+}
+.sport-icon img {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+.sport-card:hover .sport-icon img {
+    transform: scale(1.2) rotate(5deg);
+}
+.coach-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+.coach-nom {
+    font-weight: 700;
+    color: #1e3c72;
+    font-size: 1.1rem;
+}
+.coach-sport {
+    color: #fbb034;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.coach-ville {
+    color: #888;
+    font-size: 0.98rem;
+}
+.coach-proche-more {
+    margin-top: 1.5rem;
+}
+footer {
+    background: #1e3c72;
+    color: #fff;
+    text-align: center;
+    padding: 1.2rem 0 0.7rem 0;
+    margin-top: 2.5rem;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    font-size: 1.1rem;
+}
+@media (max-width: 900px) {
+    .sports-list, .coachs-proches-list {
+        flex-direction: column;
+        align-items: center;
+    }
+    .section-search, .section-localisation, .section-sports, .section-coachs-proches {
+        padding: 1.2rem 0.7rem;
+    }
+}
     font-weight: 400;
     line-height: 1.7;
 }

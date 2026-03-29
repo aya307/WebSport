@@ -9,8 +9,9 @@ app.use(cors());//Middleware pour permettre les requêtes cross-origin, nécessa
 app.use(express.json());//Middleware pour parser le corps des requêtes en JSON, ce qui permet de traiter les données envoyées par le client dans les routes d'authentification.
 
 // Connexion MongoDB Atlas
-const MONGODB_URI = "mongodb+srv://nasreddineelmekkaoui_db_user:JUDeHYGjEqxOVz8S@cluster1.kufs4wa.mongodb.net/partiel-cms?retryWrites=true&w=majority";//URI de connexion à MongoDB Atlas, qui contient les informations nécessaires pour se connecter à la base de données hébergée sur MongoDB Atlas. Il inclut le nom d'utilisateur, le mot de passe, l'adresse du cluster et le nom de la base de données.
-mongoose.connect(MONGODB_URI)//Établit une connexion à la base de données MongoDB en utilisant l'URI fourni. Cette méthode retourne une promesse, ce qui permet de gérer les succès et les erreurs de connexion.
+// Remplace <username>, <password> et <dbname> par tes vraies informations
+const MONGODB_URI = "mongodb+srv://znatniaya1234_db_user:GunF029axfPimc25@cluster.mrdahp3.mongodb.net/partielcms?retryWrites=true&w=majority";
+mongoose.connect(MONGODB_URI)
   .then(() => console.log('MongoDB connecté'))//Si la connexion est réussie, un message de confirmation est affiché dans la console.
   .catch((err) => console.error('Erreur MongoDB:', err));//Si la connexion échoue, une erreur est affichée dans la console, ce qui permet de diagnostiquer les problèmes de connexion à la base de données.
 

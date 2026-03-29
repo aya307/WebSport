@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte des Coachs - WEBSPORT</title>
+    <link rel="stylesheet" href="accueilconnected.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { width: 90vw; max-width: 1100px; height: 500px; margin: 40px auto 0 auto; border-radius: 16px; border: 2px solid #e0e0e0; box-shadow: 0 2px 12px #0001; }
+        .retour-btn { display: inline-block; margin: 30px auto 0 auto; background: #2d89ef; color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1em; transition: background 0.2s; }
+        .retour-btn:hover { background: #1b5fa7; }
+    </style>
+</head>
+<body>
+    <header class="header-floating">
+        <div class="header-content">
+            <h1><span class="logo-highlight">WEB</span>SPORT</h1>
+            <a href="coachs.html" class="btn-coaches">Nos coachs</a>
+        </div>
+    </header>
+    <div style="height:70px;"></div>
+    <div style="text-align:center;margin-top:10px;">
+        <h2 style="margin-bottom:0;">Carte des Coachs en France</h2>
+        <p style="margin-top:6px;">Découvrez où se trouvent nos coachs partout en France !</p>
+    </div>
+    <div id="map"></div>
+    <div style="text-align:center;">
+        <a href="accueilconnected.html" class="retour-btn">Retour à l'accueil</a>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Liste des coachs avec villes, coordonnées, email et sport
+        const coachs = [
+            { nom: 'Yacine Benali', ville: 'Paris', lat: 48.8566, lng: 2.3522, email: 'yacine.benali@websport.com', sport: 'Football' },
+            { nom: 'Julien Martin', ville: 'Lyon', lat: 45.7640, lng: 4.8357, email: 'julien.martin@websport.com', sport: 'Football' },
+            { nom: 'Sophie Dubois', ville: 'Marseille', lat: 43.2965, lng: 5.3698, email: 'sophie.dubois@websport.com', sport: 'Basket' },
+            { nom: 'Alexandre Leroy', ville: 'Lille', lat: 50.6292, lng: 3.0573, email: 'alexandre.leroy@websport.com', sport: 'Basket' },
+            { nom: 'Karim Haddad', ville: 'Toulouse', lat: 43.6047, lng: 1.4442, email: 'karim.haddad@websport.com', sport: 'Musculation' },
+            { nom: 'Laura Petit', ville: 'Bordeaux', lat: 44.8378, lng: -0.5792, email: 'laura.petit@websport.com', sport: 'Musculation' },
+            { nom: 'Marine Lefèvre', ville: 'Nice', lat: 43.7102, lng: 7.2620, email: 'marine.lefevre@websport.com', sport: 'Natation' },
+            { nom: 'Pierre Morel', ville: 'Nantes', lat: 47.2184, lng: -1.5536, email: 'pierre.morel@websport.com', sport: 'Natation' },
+            { nom: 'Nadia El Amrani', ville: 'Strasbourg', lat: 48.5734, lng: 7.7521, email: 'nadia.elamrani@websport.com', sport: 'Yoga' },
+            { nom: 'Thomas Girard', ville: 'Montpellier', lat: 43.6119, lng: 3.8777, email: 'thomas.girard@websport.com', sport: 'Yoga' },
+            { nom: 'Claire Rousseau', ville: 'Rennes', lat: 48.1173, lng: -1.6778, email: 'claire.rousseau@websport.com', sport: 'Tennis' },
+            { nom: 'Lucas Bernard', ville: 'Reims', lat: 49.2583, lng: 4.0317, email: 'lucas.bernard@websport.com', sport: 'Tennis' },
+            { nom: 'Antoine Durand', ville: 'Dijon', lat: 47.3220, lng: 5.0415, email: 'antoine.durand@websport.com', sport: 'Running' },
+            { nom: 'Julie Simon', ville: 'Grenoble', lat: 45.1885, lng: 5.7245, email: 'julie.simon@websport.com', sport: 'Running' },
+            { nom: 'Mathieu Perret', ville: 'Angers', lat: 47.4784, lng: -0.5632, email: 'mathieu.perret@websport.com', sport: 'Cyclisme' },
+            { nom: 'Isabelle Fournier', ville: 'Le Havre', lat: 49.4944, lng: 0.1079, email: 'isabelle.fournier@websport.com', sport: 'Cyclisme' }
+        ];
+        const map = L.map('map').setView([46.603354, 1.888334], 6);
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap France',
+            minZoom: 5,
+            maxZoom: 18
+        }).addTo(map);
+        coachs.forEach(coach => {
+            L.marker([coach.lat, coach.lng])
+                .addTo(map)
+                .bindPopup(`
+                    <b>${coach.nom}</b><br>
+                    <span style='color:#2d89ef;font-weight:600;'>${coach.sport}</span><br>
+                    <span>${coach.ville}</span><br>
+                    <a href="mailto:${coach.email}" style="color:#333;text-decoration:underline;">${coach.email}</a>
+                `);
+        });
+    </script>
+</body>
+</html>

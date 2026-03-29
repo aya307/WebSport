@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Oswald:wght@700&display=swap');
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: 'Poppins', Arial, sans-serif;
+	background: linear-gradient(120deg, #e0eafc 0%, #f8fffc 100%);
+	min-height: 100vh;
+}
+
+.coach-profile-container {
+	max-width: 600px;
+	margin: 3rem auto 2rem auto;
+	background: #fff;
+	border-radius: 22px;
+	box-shadow: 0 4px 32px rgba(30,60,114,0.13);
+	padding: 2.5rem 2rem 2rem 2rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.profile-header {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	width: 100%;
+	margin-bottom: 2rem;
+}
+
+.profile-photo {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 4px solid #34b3fb;
+	box-shadow: 0 2px 12px rgba(52,179,251,0.13);
+}
+
+.profile-info {
+	flex: 1;
+}
+.profile-info h1 {
+	font-family: 'Oswald', Arial, sans-serif;
+	font-size: 2rem;
+	color: #1e3c72;
+	margin: 0 0 0.3rem 0;
+}
+.profile-info h2 {
+	font-size: 1.2rem;
+	color: #34b3fb;
+	margin: 0 0 0.5rem 0;
+	font-weight: 700;
+}
+.specialite {
+	color: #1e3c72;
+	font-weight: 600;
+	margin-bottom: 0.2rem;
+}
+.meta {
+	color: #888;
+	font-size: 1rem;
+	margin-bottom: 0.5rem;
+}
+.contact {
+	color: #1e3c72;
+	font-size: 1rem;
+	font-weight: 500;
+	margin-top: 0.5rem;
+}
+.contact i {
+	margin-right: 0.5rem;
+	color: #34b3fb;
+}
+
+.profile-bio {
+	width: 100%;
+	margin-bottom: 2rem;
+}
+.profile-bio h3 {
+	color: #1e3c72;
+	font-size: 1.15rem;
+	margin-bottom: 0.5rem;
+	font-family: 'Oswald', Arial, sans-serif;
+}
+.profile-bio p {
+	color: #333;
+	font-size: 1.08rem;
+	margin-bottom: 1.1rem;
+	line-height: 1.7;
+}
+.profile-bio ul {
+	margin: 0 0 1.2rem 1.2rem;
+	color: #1e3c72;
+	font-size: 1.05rem;
+	padding-left: 1.2rem;
+}
+.profile-bio li {
+	margin-bottom: 0.5rem;
+	list-style: disc;
+}
+
+.back-btn {
+	display: inline-block;
+	background: #1e3c72;
+	color: #fff;
+	padding: 0.7rem 1.7rem;
+	border-radius: 30px;
+	text-decoration: none;
+	font-size: 1rem;
+	font-weight: 600;
+	box-shadow: 0 2px 8px rgba(30,60,114,0.15);
+	border: none;
+	cursor: pointer;
+	margin-top: 0.5rem;
+	transition: background 0.2s;
+}
+.back-btn:hover {
+	background: #34b3fb;
+	color: #1e3c72;
+}
+
+@media (max-width: 700px) {
+	.coach-profile-container {
+		padding: 1.2rem 0.5rem;
+	}
+	.profile-header {
+		flex-direction: column;
+		gap: 1.2rem;
+		align-items: flex-start;
+	}
+	.profile-photo {
+		margin-bottom: 0.5rem;
+	}
+}

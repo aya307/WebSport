@@ -1,6 +1,6 @@
 // auth-check.js - Gestion de l'authentification pour Petinder
 
-// Fonction pour afficher un message
+// Fonction pour afficher un message/
 function showMessage(elementId, text, type) {
     const messageDiv = document.getElementById(elementId); // Récupère l'élément du message par son ID
     if (messageDiv) { // Si l'élément existe
